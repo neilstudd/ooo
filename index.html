@@ -20,18 +20,18 @@
             background-size: 16px 16px;
         }
 
-        /* Postcard Container */
+        /* Postcard Container (Enlarged to 1050px x 650px) */
         .postcard {
             position: relative;
-            width: 850px;
-            height: 520px;
+            width: 1050px;
+            height: 650px;
             background-color: #faf6f0;
             background-image: radial-gradient(#ece6db 1px, transparent 1px);
             background-size: 24px 24px;
-            border-radius: 6px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12), 0 5px 18px rgba(0, 0, 0, 0.06);
             display: flex;
-            padding: 35px;
+            padding: 45px;
             box-sizing: border-box;
             border: 1px solid #e1dcd3;
         }
@@ -49,19 +49,19 @@
         /* Left Hand Side (Message) */
         .left-side {
             width: 50%;
-            padding-right: 30px;
+            padding-right: 40px;
             box-sizing: border-box;
             font-family: 'Caveat', cursive;
             font-size: 1.35rem;
             color: #2c2a29;
-            line-height: 1.4;
+            line-height: 1.45;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
         .left-side p {
-            margin: 0 0 15px 0;
+            margin: 0 0 18px 0;
         }
 
         .safeguarding-link {
@@ -84,7 +84,7 @@
         /* Right Hand Side (Stamp & Address) */
         .right-side {
             width: 50%;
-            padding-left: 30px;
+            padding-left: 40px;
             box-sizing: border-box;
             position: relative;
             display: flex;
@@ -131,21 +131,21 @@
         /* Address Block with guidance lines */
         .address-container {
             font-family: 'Caveat', cursive;
-            font-size: 1.75rem;
+            font-size: 1.85rem;
             color: #1a365d;
             line-height: 1.1;
-            margin-bottom: 10px;
+            margin-bottom: 25px;
         }
 
         .address-line {
             border-bottom: 2px solid #e2dad0;
             padding-bottom: 2px;
-            margin-bottom: 15px;
-            min-height: 38px;
+            margin-bottom: 20px;
+            min-height: 40px;
         }
 
         /* --- MOBILE RESPONSIVENESS --- */
-        @media (max-width: 900px) {
+        @media (max-width: 1100px) {
             body {
                 padding: 20px;
                 box-sizing: border-box;
@@ -155,7 +155,7 @@
 
             .postcard {
                 width: 100%;
-                max-width: 550px;
+                max-width: 600px;
                 height: auto;
                 flex-direction: column;
                 padding: 25px;
