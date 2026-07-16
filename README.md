@@ -5,10 +5,13 @@ A simple webpage to link from your Teams/Slack profile, to provide information a
 Page is responsive for mobile too, so it'll switch to text-only when it reaches a mobile breakpoint.
 
 Content can be controlled via the following URL parameters:
-* `yourName` = the name to sign-off with at the bottom
-* `contact` = the person to contact in your absence
-* `safe` = do you want to display the safeguarding paragraph (Y/N)
-* `myReturnDate` = if you're off for longer than just the summer break, you can specify the date you're actually coming back and it will append that
+
+| Parameter  | Second Header | Description |
+| ------------- | ------------- | ----------- |
+| `yourName`  | `y`  | the name to sign-off with at the bottom |
+| `contact`  | `c`  | the person to contact in your absence |
+| `safe` | `s` | do you want to display the safeguarding paragraph (Y/N) |
+| `myReturnDate` | `r` | if you're off for longer than just the summer break, you can specify the date you're actually coming back and it will append that |
 
 ### Sample URL
 
