@@ -10,10 +10,10 @@ Content can be controlled via the following URL parameters:
 * `safe` = do you want to display the safeguarding paragraph (Y/N)
 * `myReturnDate` = if you're off for longer than just the summer break, you can specify the date you're actually coming back and it will append that
 
-### Sample URL
+### Sample URL
 
 https://neilstudd.github.io/ooo/?yourName=Neil&contact=Makers%20Makerson&myReturnDate=Monday%203rd%20August
 
-### To consider for future
+### To consider for future
 
 * Parameterise the break type, so it works for winter break and other closures too
