@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makers Summer Break</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: radial-gradient(#d5d0c5 15%, transparent 16%) 0 0,
+                        radial-gradient(#d5d0c5 15%, transparent 16%) 8px 8px,
+                        #e6e2d8;
+            background-size: 16px 16px;
+        }
+
+        /* Postcard Container */
+        .postcard {
+            position: relative;
+            width: 850px;
+            height: 520px;
+            background-color: #faf6f0;
+            background-image: radial-gradient(#ece6db 1px, transparent 1px);
+            background-size: 24px 24px;
+            border-radius: 6px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 5px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            padding: 35px;
+            box-sizing: border-box;
+            border: 1px solid #e1dcd3;
+        }
+
+        /* Vertical Divider */
+        .divider {
+            position: absolute;
+            top: 8%;
+            bottom: 8%;
+            left: 50%;
+            border-left: 2px dashed #d1c9bd;
+            transform: translateX(-50%);
+        }
+
+        /* Left Hand Side (Message) */
+        .left-side {
+            width: 50%;
+            padding-right: 30px;
+            box-sizing: border-box;
+            font-family: 'Caveat', cursive;
+            font-size: 1.35rem;
+            color: #2c2a29;
+            line-height: 1.4;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .left-side p {
+            margin: 0 0 15px 0;
+        }
+
+        .safeguarding-link {
+            color: #1a365d;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .signature-container {
+            margin-top: 20px;
+        }
+
+        .signature {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #1a365d;
+            margin-top: 5px;
+        }
+
+        /* Right Hand Side (Stamp & Address) */
+        .right-side {
+            width: 50%;
+            padding-left: 30px;
+            box-sizing: border-box;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        /* Perforated Stamp with Makers Logo */
+        .stamp {
+            width: 110px;
+            height: 110px;
+            background: #fff;
+            padding: 12px;
+            box-shadow: 0 0 0 3px white, 0 0 0 4px #d2cbbd, 0 4px 10px rgba(0,0,0,0.08);
+            border: 4px dashed #f5f2eb;
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .stamp img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Postmark Overlay */
+        .postmark-container {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 220px;
+            height: 150px;
+            pointer-events: none;
+            transform: rotate(-12deg);
+            z-index: 2;
+        }
+
+        /* Address Block with guidance lines */
+        .address-container {
+            font-family: 'Caveat', cursive;
+            font-size: 1.75rem;
+            color: #1a365d;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .address-line {
+            border-bottom: 2px solid #e2dad0;
+            padding-bottom: 2px;
+            margin-bottom: 15px;
+            min-height: 38px;
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 900px) {
+            body {
+                padding: 20px;
+                box-sizing: border-box;
+                align-items: flex-start; /* Keeps layout friendly on short mobile screens */
+                height: auto;
+            }
+
+            .postcard {
+                width: 100%;
+                max-width: 550px;
+                height: auto;
+                flex-direction: column;
+                padding: 25px;
+            }
+
+            /* Hide the vertical separator line */
+            .divider {
+                display: none;
+            }
+
+            /* Completely hide the stamp, postmark, and address section */
+            .right-side {
+                display: none;
+            }
+
+            /* Expand the message to use the full container width */
+            .left-side {
+                width: 100%;
+                padding-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="postcard">
+        <div class="divider"></div>
+
+        <div class="left-side">
+            <div>
+                <p>Hi,</p>
+                <p>Thanks for your contact! Makers is currently closed for our annual Summer Break and we'll be back on Monday 27th July.</p>
+                <p>If your enquiry is urgent, please contact <span id="contact-placeholder">TBD</span>.</p>
+                
+                <p id="safeguarding-paragraph">
+                    Makers' Safeguarding Team is available Monday to Friday, 9:00am to 5:00pm via 
+                    <a href="mailto:safeguarding@makers.tech" class="safeguarding-link">safeguarding@makers.tech</a>. 
+                    Outside of these hours, you can contact the Samaritans on <strong>116 123</strong> or Mind on <strong>0300 123 3393</strong>.
+                </p>
+            </div>
+            <div class="signature-container">
+                <p style="margin-bottom: 2px;">Have a great week,</p>
+                <div id="name-placeholder" class="signature">______</div>
+            </div>
+        </div>
+
+        <div class="right-side">
+            <div class="stamp">
+                <img src="https://makers.tech/hubfs/makers-2024/company-logo/makers-logo-b.svg" alt="Makers Stamp">
+            </div>
+
+            <div class="postmark-container">
+                <svg viewBox="0 0 200 100" width="100%" height="100%">
+                    <path d="M 10 35 Q 40 25 70 35 T 130 35 T 190 35" fill="none" stroke="#222" stroke-width="1.2" opacity="0.35" />
+                    <path d="M 10 50 Q 40 40 70 50 T 130 50 T 190 50" fill="none" stroke="#222" stroke-width="1.2" opacity="0.35" />
+                    <path d="M 10 65 Q 40 55 70 65 T 130 65 T 190 65" fill="none" stroke="#222" stroke-width="1.2" opacity="0.35" />
+                    <circle cx="140" cy="50" r="35" fill="none" stroke="#222" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.4"/>
+                    <circle cx="140" cy="50" r="31" fill="none" stroke="#222" stroke-width="0.8" opacity="0.4"/>
+                    <text x="140" y="45" font-size="7" text-anchor="middle" fill="#222" opacity="0.45" font-family="sans-serif" font-weight="bold" letter-spacing="1">LONDON</text>
+                    <text id="postmark-date" x="140" y="58" font-size="6.5" text-anchor="middle" fill="#222" opacity="0.45" font-family="sans-serif" font-weight="bold">DD JUL 26</text>
+                </svg>
+            </div>
+
+            <div class="address-container">
+                <div class="address-line">Makers</div>
+                <div class="address-line">1st Floor, 22-24 Cowper Street</div>
+                <div class="address-line">London</div>
+                <div class="address-line">EC2A 4AP</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Extract parameters from the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        const guestName = urlParams.get('yourName');
+        const contactInfo = urlParams.get('contact');
+        const hideSafeguarding = urlParams.get('safe');
+
+        // 1. Inject Name (Signature)
+        if (guestName && guestName.trim() !== "") {
+            document.getElementById('name-placeholder').textContent = guestName;
+        }
+
+        // 2. Inject Contact Info (replaces TBD)
+        if (contactInfo && contactInfo.trim() !== "") {
+            document.getElementById('contact-placeholder').textContent = contactInfo;
+        }
+
+        // 3. Handle Safeguarding Paragraph visibility
+        if (hideSafeguarding && hideSafeguarding.toUpperCase() === 'N') {
+            const safeguardingPara = document.getElementById('safeguarding-paragraph');
+            if (safeguardingPara) {
+                safeguardingPara.style.display = 'none';
+            }
+        }
+
+        // 4. Generate dynamic postmark date (DD JUL 26) based on today's date
+        const today = new Date();
+        const dd = String(today.getDate()).padStart(2, '0');
+        document.getElementById('postmark-date').textContent = `${dd} JUL 26`;
+    </script>
+</body>
+</html>
