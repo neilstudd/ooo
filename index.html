@@ -20,7 +20,7 @@
             background-size: 16px 16px;
         }
 
-        /* Postcard Container (Enlarged to 1050px x 650px) */
+        /* Postcard Container */
         .postcard {
             position: relative;
             width: 1050px;
@@ -242,10 +242,11 @@
         // Extract parameters from the URL
         const urlParams = new URLSearchParams(window.location.search);
         
-        const guestName = urlParams.get('yourName');
-        const contactInfo = urlParams.get('contact');
-        const hideSafeguarding = urlParams.get('safe');
-        const returnDate = urlParams.get('myReturnDate');
+        // Support both Format A (short keys) and original long keys
+        const guestName = urlParams.get('n') || urlParams.get('yourName');
+        const contactInfo = urlParams.get('c') || urlParams.get('contact');
+        const hideSafeguarding = urlParams.get('s') || urlParams.get('safe');
+        const returnDate = urlParams.get('r') || urlParams.get('myReturnDate');
 
         // 1. Inject Name (Signature)
         if (guestName && guestName.trim() !== "") {
