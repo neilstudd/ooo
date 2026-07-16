@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Makers Summer Break</title>
+    <!-- Importing a realistic handwriting font -->
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
     <style>
         body {
@@ -148,7 +149,7 @@
             body {
                 padding: 20px;
                 box-sizing: border-box;
-                align-items: flex-start; /* Keeps layout friendly on short mobile screens */
+                align-items: flex-start;
                 height: auto;
             }
 
@@ -160,17 +161,14 @@
                 padding: 25px;
             }
 
-            /* Hide the vertical separator line */
             .divider {
                 display: none;
             }
 
-            /* Completely hide the stamp, postmark, and address section */
             .right-side {
                 display: none;
             }
 
-            /* Expand the message to use the full container width */
             .left-side {
                 width: 100%;
                 padding-right: 0;
@@ -181,14 +179,20 @@
 <body>
 
     <div class="postcard">
+        <!-- Vertical dashed separator -->
         <div class="divider"></div>
 
+        <!-- Left Column: Message -->
         <div class="left-side">
             <div>
                 <p>Hi,</p>
-                <p>Thanks for your contact! Makers is currently closed for our annual Summer Break and we'll be back on Monday 27th July.</p>
+                <!-- Container for return date addition -->
+                <p>
+                    Thanks for your contact! Makers is currently closed for our annual Summer Break and we'll be back on Monday 27th July.<span id="personal-return-container"></span>
+                </p>
                 <p>If your enquiry is urgent, please contact <span id="contact-placeholder">TBD</span>.</p>
                 
+                <!-- Safeguarding Paragraph with dynamic hyperlink and bold numbers -->
                 <p id="safeguarding-paragraph">
                     Makers' Safeguarding Team is available Monday to Friday, 9:00am to 5:00pm via 
                     <a href="mailto:safeguarding@makers.tech" class="safeguarding-link">safeguarding@makers.tech</a>. 
@@ -201,23 +205,30 @@
             </div>
         </div>
 
+        <!-- Right Column: Stamp & Address -->
         <div class="right-side">
+            <!-- Stamp using the Makers SVG logo -->
             <div class="stamp">
                 <img src="https://makers.tech/hubfs/makers-2024/company-logo/makers-logo-b.svg" alt="Makers Stamp">
             </div>
 
+            <!-- Overlapping Ink Postmark -->
             <div class="postmark-container">
                 <svg viewBox="0 0 200 100" width="100%" height="100%">
+                    <!-- Classic wavy lines -->
                     <path d="M 10 35 Q 40 25 70 35 T 130 35 T 190 35" fill="none" stroke="#222" stroke-width="1.2" opacity="0.35" />
                     <path d="M 10 50 Q 40 40 70 50 T 130 50 T 190 50" fill="none" stroke="#222" stroke-width="1.2" opacity="0.35" />
                     <path d="M 10 65 Q 40 55 70 65 T 130 65 T 190 65" fill="none" stroke="#222" stroke-width="1.2" opacity="0.35" />
+                    <!-- Postmark stamp double-circle -->
                     <circle cx="140" cy="50" r="35" fill="none" stroke="#222" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.4"/>
                     <circle cx="140" cy="50" r="31" fill="none" stroke="#222" stroke-width="0.8" opacity="0.4"/>
                     <text x="140" y="45" font-size="7" text-anchor="middle" fill="#222" opacity="0.45" font-family="sans-serif" font-weight="bold" letter-spacing="1">LONDON</text>
+                    <!-- Dynamic Date Placeholder -->
                     <text id="postmark-date" x="140" y="58" font-size="6.5" text-anchor="middle" fill="#222" opacity="0.45" font-family="sans-serif" font-weight="bold">DD JUL 26</text>
                 </svg>
             </div>
 
+            <!-- Pre-populated Address Area -->
             <div class="address-container">
                 <div class="address-line">Makers</div>
                 <div class="address-line">1st Floor, 22-24 Cowper Street</div>
@@ -234,6 +245,7 @@
         const guestName = urlParams.get('yourName');
         const contactInfo = urlParams.get('contact');
         const hideSafeguarding = urlParams.get('safe');
+        const returnDate = urlParams.get('myReturnDate');
 
         // 1. Inject Name (Signature)
         if (guestName && guestName.trim() !== "") {
@@ -257,6 +269,11 @@
         const today = new Date();
         const dd = String(today.getDate()).padStart(2, '0');
         document.getElementById('postmark-date').textContent = `${dd} JUL 26`;
+
+        // 5. Append personal return date text if provided
+        if (returnDate && returnDate.trim() !== "") {
+            document.getElementById('personal-return-container').textContent = ` I will personally be returning to work on ${returnDate}.`;
+        }
     </script>
 </body>
 </html>
