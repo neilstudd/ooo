@@ -261,7 +261,10 @@
 
         // 2. Inject Contact Info (replaces TBD)
         if (contactInfo && contactInfo.trim() !== "") {
-            document.getElementById('contact-placeholder').textContent = contactInfo;
+            const contactPlaceholder = document.getElementById('contact-placeholder');
+            if (contactPlaceholder) {
+                contactPlaceholder.textContent = contactInfo;
+            }
         }
 
         // 3. Handle Safeguarding Paragraph visibility
